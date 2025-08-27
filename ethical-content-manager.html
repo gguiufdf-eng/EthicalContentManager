@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير المحتوى الأخلاقي - الإصدار المحسّن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --text: #333;
+            --text-light: #666;
+            --background: #f8f9fa;
+            --card-bg: #ffffff;
+            --border: #e0e0e0;
+            --success: #388e3c;
+            --warning: #f57c00;
+            --error: #d32f2f;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        .section {
+            padding: 25px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            margin-bottom: 20px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+        
+        .button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+        
+        .button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .ai-selection {
+            margin-top: 30px;
+        }
+        
+        .comment-box {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: #c8e6c9;
+        }
+        
+        /* تصميم قائمة النقاط الثلاث */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px 10px;
+            color: var(--text-light);
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .dropdown-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: var(--text);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .dropdown-content a i {
+            margin-left: 8px;
+            width: 18px;
+            text-align: center;
+        }
+        
+        .show {
+            display: block;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ethical Content Manager</h1>
+            <h1>مدير المحتوى الأخلاقي</h1>
+        </header>
+        
+        <div class="section">
+            <h2>منشور جديد لجميع الصفحات</h2>
+            <textarea placeholder="أكتب منشورك الأخلاقي هنا...">أكتب منشورك الأخلاقي هنا.</textarea>
+            
+            <button class="button">
+                <i class="fas fa-paper-plane"></i> نشر المنشور
+            </button>
+            
+            <!-- قائمة النقاط الثلاث لمنشور جديد -->
+            <div class="dropdown" style="display: inline-block; margin-right: 10px;">
+                <button class="dropdown-btn">•••</button>
+                <div class="dropdown-content">
+                    <a href="#"><i class="fas fa-save"></i> حفظ كمسودة</a>
+                    <a href="#"><i class="fas fa-copy"></i> نسخ المحتوى</a>
+                    <a href="#"><i class="fas fa-history"></i> جدولة النشر</a>
+                    <a href="#"><i class="fas fa-language"></i> ترجمة</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section ai-selection">
+            <h2>اختيار خدمة الذكاء الاصطناعي</h2>
+            
+            <div class="comment-box">
+                <p><strong>تعليق للاختيار:</strong></p>
+                <p>مرحبا، يرجى اختيار الرد المناسب من الخيارات التالية:</p>
+            </div>
+            
+            <div class="options">
+                <div class="option">
+                    <span>تحليل أخلاقي للمحتوى</span>
+                    <!-- قائمة النقاط الثلاث للخيار -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn">•••</button>
+                        <div class="dropdown-content">
+                            <a href="#"><i class="fas fa-info-circle"></i> التفاصيل</a>
+                            <a href="#"><i class="fas fa-play"></i> تشغيل</a>
+                            <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="option">
+                    <span>تحسين صياغة المحتوى</span>
+                    <!-- قائمة النقاط الثلاث للخيار -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn">•••</button>
+                        <div class="dropdown-content">
+                            <a href="#"><i class="fas fa-info-circle"></i> التفاصيل</a>
+                            <a href="#"><i class="fas fa-play"></i> تشغيل</a>
+                            <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="option">
+                    <span>اقتراح وسوم للمحتوى</span>
+                    <!-- قائمة النقاط الثلاث للخيار -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn">•••</button>
+                        <div class="dropdown-content">
+                            <a href="#"><i class="fas fa-info-circle"></i> التفاصيل</a>
+                            <a href="#"><i class="fas fa-play"></i> تشغيل</a>
+                            <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قائمة النقاط الثلاث للإعدادات العامة -->
+            <div style="margin-top: 20px; text-align: left;">
+                <div class="dropdown">
+                    <button class="dropdown-btn">••• إعدادات إضافية</button>
+                    <div class="dropdown-content">
+                        <a href="#"><i class="fas fa-sliders-h"></i> إعدادات الذكاء الاصطناعي</a>
+                        <a href="#"><i class="fas fa-user-cog"></i> تفضيلات المستخدم</a>
+                        <a href="#"><i class="fas fa-history"></i> السجل والاحصائيات</a>
+                        <a href="#"><i class="fas fa-question-circle"></i> المساعدة والدعم</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإظهار وإخفاء قوائم النقاط الثلاث
+        function setupDropdowns() {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            
+            dropdowns.forEach(dropdown => {
+                const button = dropdown.querySelector('.dropdown-btn');
+                const content = dropdown.querySelector('.dropdown-content');
+                
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // إغلاق جميع القوائم المفتوحة
+                    document.querySelectorAll('.dropdown-content').forEach(item => {
+                        if (item !== content) {
+                            item.classList.remove('show');
+                        }
+                    });
+                    
+                    // فتح أو إغلاق القائمة الحالية
+                    content.classList.toggle('show');
+                });
+            });
+            
+            // إغلاق القوائم عند النقر في أي مكان آخر
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.dropdown-content').forEach(content => {
+                    content.classList.remove('show');
+                });
+            });
+            
+            // منع إغلاق القائمة عند النقر عليها
+            document.querySelectorAll('.dropdown-content').forEach(content => {
+                content.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        }
+        
+        // تهيئة القوائم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', setupDropdowns);
+        
+        // إضافة تأثيرات عند النقر على الخيارات
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.style.border = 'none';
+                });
+                this.style.border = '2px solid var(--primary)';
+            });
+        });
+    </script>
+</body>
+</html>
